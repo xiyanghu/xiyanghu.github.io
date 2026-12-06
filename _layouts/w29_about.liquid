@@ -1,0 +1,126 @@
+---
+layout: w29
+body_class: home
+---
+{%- assign pr = site.data.profile -%}
+<main class="main">
+  <section class="id" aria-label="About">
+    <div class="who">
+      {%- capture alt %}Portrait of {{ pr.name }}{% endcapture -%}
+      {% include w29/img.liquid src=pr.photo alt=alt attrs='width="104" height="104"' %}
+      <div>
+        <div class="lab">{{ pr.eyebrow }}</div>
+        <h1>{{ pr.name }}</h1>
+        <div class="aka">pronounced <code>{{ pr.pronunciation }}</code> · also <b>{{ pr.nickname }}</b></div>
+      </div>
+    </div>
+    <div class="about">{{ content }}</div>
+    <div class="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+      <span>For prospective students, please read <a href="{{ pr.prospective_url | relative_url }}">this</a>.</span>
+    </div>
+  </section>
+
+  <section class="acc" aria-labelledby="ra-h">
+    <div class="acc-h"><h2 id="ra-h">Research Areas</h2><span>Pick a row to see its papers</span></div>
+    {% for a in site.data.research_areas %}
+      {%- assign shown = site.data.area_papers[a.slug] -%}
+      <details class="item a-{{ a.slug }}" name="areas" id="{{ a.slug }}">
+        <summary class="hd">
+          <svg class="ic car" aria-hidden="true"><use href="#i-car"/></svg>
+          <span class="tg">#{{ a.slug }}</span>
+          <span class="kw"
+            ><b class="ar">{{ a.name }}</b>
+            {%- for k in a.keywords -%}
+              {%- if forloop.first -%}<span class="nw">{{ k }}</span>{%- else -%}<wbr><span class="nw"><s>·</s>{{ k }}</span>{%- endif -%}
+            {%- endfor -%}
+          </span>
+          <span class="pm" aria-hidden="true"><svg class="ic p"><use href="#i-plus"/></svg><svg class="ic m"><use href="#i-minus"/></svg></span>
+        </summary>
+        <div class="bd">
+          {% for p in shown %}{% include w29/paper.liquid p=p heading='h3' %}{% endfor %}
+          <div class="bdf">
+            <span>Selected <b>#{{ a.slug }}</b> papers</span>
+            <a href="{{ '/publications/' | relative_url }}?tag={{ a.slug }}">View all #{{ a.slug }} papers →</a>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+    <details class="item all" name="areas" id="all-papers" open>
+      <summary class="hd">
+        <svg class="ic car" aria-hidden="true"><use href="#i-car"/></svg>
+        <span class="tg">All papers</span>
+        <span class="kw">Selected recent papers across every area</span>
+        <span class="pm" aria-hidden="true"><svg class="ic p"><use href="#i-plus"/></svg><svg class="ic m"><use href="#i-minus"/></svg></span>
+      </summary>
+      <div class="bd">
+        {% for p in site.data.area_papers.all %}{% include w29/paper.liquid p=p heading='h3' %}{% endfor %}
+        <div class="bdf">
+          <span>Selected papers</span>
+          <a href="{{ '/publications/' | relative_url }}">View all papers →</a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+
+
+  <section class="facts" aria-label="Contact and education">
+    <ul class="ct">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>{{ pr.email_text }}</span></li>
+      <li class="links">
+        <span><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><a href="{{ pr.scholar_url }}" aria-label="Google Scholar profile">{% include w29/scholar.liquid %}</a></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><a href="{{ pr.linkedin_url }}">LinkedIn</a></span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-id"/></svg><a href="{{ pr.asu_url }}">ASU profile</a></span>
+      </li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>{{ pr.address }}</span></li>
+    </ul>
+    <section>
+      <h2 class="side-h">Education</h2>
+      {% for e in pr.education %}
+        <div class="er">
+          <b>{{ e.degree }}</b>{% if e.lab %}<span class="sch"><a href="{{ e.lab_url }}">{{ e.lab }}</a></span>{% endif %}<span class="sch"><a href="{{ e.url }}">{{ e.school }}</a> · {{ e.year }}</span>
+        </div>
+      {% endfor %}
+    </section>
+  </section>
+</main>
+
+<div class="spons-row">
+  <section class="spons" aria-label="Sponsors">
+    <div class="box">
+      <div class="l">Sponsors</div>
+      <div class="tick">
+        <div class="rw">
+          {%- comment -%} Four identical copies; the strip moves left by one copy and loops. {%- endcomment -%}
+          {%- for copy in (1..4) -%}
+            <div class="set"{% if copy > 1 %} aria-hidden="true"{% endif %}>
+              {%- for s in site.data.sponsors -%}
+                <a href="{{ s.url }}"{% if copy > 1 %} tabindex="-1"{% endif %}>
+                  <img class="{{ s.size }}{% if s.img_dark %} lt{% endif %}" src="{{ s.img | prepend: '/assets/img/sponsors/' | relative_url }}" alt="{% if copy == 1 %}{{ s.name }}{% endif %}">
+                  {%- if s.img_dark -%}<img class="{{ s.size }} dk" src="{{ s.img_dark | prepend: '/assets/img/sponsors/' | relative_url }}" alt="">{%- endif -%}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- assign m = site.data.media | first -%}
+  {%- if m %}
+  <section class="media-card" aria-label="Media coverage">
+    <a class="box" href="{{ m.url }}">
+      <span class="mc-logo">
+        <img class="mlogo{% if m.logo_dark %} lt{% endif %}" src="{{ m.logo | prepend: '/assets/img/media/' | relative_url }}" alt="{{ m.outlet }}">
+        {%- if m.logo_dark %}<img class="mlogo dk" src="{{ m.logo_dark | prepend: '/assets/img/media/' | relative_url }}" alt="">{% endif %}
+      </span>
+      <span class="mc-tx">
+        <span class="mc-kicker">Media coverage</span>
+        <b>{{ m.title }}</b>
+        <span class="mc-meta">{{ m.outlet }} · {{ m.date | date: '%b %-d, %Y' }}{% if m.action %} · {{ m.action }}{% endif %}<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span>
+      </span>
+    </a>
+  </section>
+  {%- endif %}
+</div>

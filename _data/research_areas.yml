@@ -1,0 +1,59 @@
+# Research areas: the six hashtags on the home page and the publication filter.
+# A paper joins an area through the `areas` field in _bibliography/papers.bib (comma-separated slugs).
+# rgb is the same color as `color`, written as "r,g,b" for the translucent tints.
+# color_dark / rgb_dark: lighter versions of the same hue, used in dark mode.
+# featured (optional): bib keys of the papers the home page shows for this area, in order;
+# without it the row shows the newest selected papers with the tag.
+# home_count (optional): how many papers the row shows (default 4).
+- slug: agents
+  name: Agents
+  color: "#1D4ED8"
+  rgb: "29,78,216"
+  color_dark: "#7C9CFF"
+  rgb_dark: "124,156,255"
+  keywords: [Tool Use, Computer Use, Sim-to-Real Execution, Benchmarks]
+- slug: post-training
+  name: Post-Training
+  color: "#6D28D9"
+  rgb: "109,40,217"
+  color_dark: "#B39DFF"
+  rgb_dark: "179,157,255"
+  keywords: [RL, Preference Optimization, On-Policy Distillation, Reward Modeling]
+- slug: alignment
+  name: Alignment
+  color: "#B45309"
+  rgb: "180,83,9"
+  color_dark: "#F2A65A"
+  rgb_dark: "242,166,90"
+  keywords: [Human-Value Alignment, Refusal Calibration, Judge Fairness, Engagement]
+  featured:
+    - yang2026catdpocategoryadaptivesafetyalignment      # Cat-DPO
+    - li2025mitigatinghallucinationslargelanguage        # Mitigating Hallucinations via Causal Reasoning
+    - wang2026visionlanguagemodelsunderstand             # Do VLMs Understand Human Engagement in Games?
+    - chen2026valueactionalignmentlargelanguage          # Value-Action Alignment
+- slug: safety
+  name: Safety & Security
+  color: "#B91C1C"
+  rgb: "185,28,28"
+  color_dark: "#FF7B7B"
+  rgb_dark: "255,123,123"
+  keywords: [Harmlessness, Adversarial Robustness, Auditing, Over-Privilege, Privacy]
+  featured:
+    - li2026chain                                        # Chain-of-Thought Oversight
+    - yang2026catdpocategoryadaptivesafetyalignment      # Cat-DPO
+    - zhao2026agentssee                                  # What LLM Agents See and What Users Say
+    - liu2025topologymattersmeasuringmemory              # Topology Matters (in place of WeClawArena)
+- slug: interpretability
+  name: Interpretability
+  color: "#6C3C54"
+  rgb: "108,60,84"
+  color_dark: "#D99BBC"
+  rgb_dark: "217,155,188"
+  keywords: [Probing & Steering, Causal Interventions, MoE Routing, CoT Monitorability, Interpretable ML]
+- slug: multimodal
+  name: Multimodal
+  color: "#15803D"
+  rgb: "21,128,61"
+  color_dark: "#5CD68A"
+  rgb_dark: "92,214,138"
+  keywords: [VLMs, Visual Understanding, Video & Omni-Modal]

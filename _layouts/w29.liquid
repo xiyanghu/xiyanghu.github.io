@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <script>
+      // Dark mode: a saved choice ("light" / "dark") wins; otherwise follow the system setting.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark">
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign redirect = site.baseurl | append: '/' %}
+      {% elsif page.redirect contains '://' %}
+        {% assign redirect = page.redirect %}
+      {% else %}
+        {% assign redirect = page.redirect | relative_url %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% include metadata.liquid %}
+    {% if site.icon.size <= 4 %}
+      <link
+        rel="shortcut icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}">
+    {% endif %}
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="preload" href="{{ '/assets/fonts/GoogleSansFlex-w29.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/w29/site.css' | relative_url | bust_file_cache }}">
+    <style>
+      {%- for a in site.data.research_areas %}
+      .a-{{ a.slug }} { --c: {{ a.color }}; --r: {{ a.rgb }} }
+      :root[data-theme="dark"] .a-{{ a.slug }} { --c: {{ a.color_dark }}; --r: {{ a.rgb_dark }} }
+      {%- endfor %}
+    </style>
+  </head>
+  <body class="w29 {{ page.body_class }}">
+    {% include w29/icons.liquid %}
+    {% assign nav_url = page.url | replace: 'index.html', '' %}
+    <header class="bar">
+      <div class="in">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.data.profile.name }}, home">
+          <i aria-hidden="true">
+            {%- for a in site.data.research_areas -%}<b class="a-{{ a.slug }}"></b>{%- endfor -%}
+          </i>
+          <span>{{ site.data.profile.name }}</span>
+        </a>
+        <div class="navr">
+          <nav aria-label="Main">
+            {% for item in site.data.profile.nav %}
+              <a href="{{ item.url | relative_url }}"{% if nav_url == item.url %} class="on" aria-current="page"{% endif %}>{{ item.label }}</a>
+            {% endfor %}
+          </nav>
+          <button type="button" class="mode" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {{ content }}
+
+    <footer class="foot">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ site.data.profile.name }} · Arizona State University · {{ site.data.profile.address }}</span>
+      <span>Built with <a href="https://jekyllrb.com/">Jekyll</a> · Hosted on <a href="https://pages.github.com/">GitHub Pages</a></span>
+    </footer>
+
+    <script src="{{ '/assets/w29/site.js' | relative_url | bust_file_cache }}" defer></script>
+    {% include analytics.liquid %}
+  </body>
+</html>

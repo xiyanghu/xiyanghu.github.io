@@ -1,0 +1,13 @@
+# build output and caches
+_site
+.jekyll-cache
+.jekyll-metadata
+.bundle
+vendor
+Gemfile.lock
+
+# local tools and OS files
+.DS_Store
+.idea
+.ruby-version
+.claude/settings.local.json

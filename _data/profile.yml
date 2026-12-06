@@ -1,0 +1,39 @@
+# Text for the w29 layouts: navigation, identity, contact, education.
+nav:
+  - label: about
+    url: /
+  - label: publications
+    url: /publications/
+  - label: GLAD Lab
+    url: /lab/
+  - label: resources
+    url: /resources/
+
+name: Xiyang Hu
+nickname: Sean
+pronunciation: SHEE-yung HOO
+eyebrow: Assistant Professor · Arizona State University
+photo: prof_pic.jpg
+prospective_url: /lab/
+
+email_text: xiyanghu AT asu DOT edu
+scholar_url: https://scholar.google.com/citations?user=-UT6q2oAAAAJ
+linkedin_url: https://www.linkedin.com/in/xiyang-hu-288633b8
+asu_url: https://search.asu.edu/profile/5023133
+address: 400 E. Lemon St., Tempe, AZ 85281
+
+education:
+  - degree: Ph.D. in Information Systems
+    school: Carnegie Mellon University
+    url: https://www.cmu.edu/
+    year: 2024
+  - degree: M.Sc. in Statistical Science
+    school: Duke University
+    url: https://www.duke.edu/
+    lab: Interpretable Machine Learning Lab
+    lab_url: https://users.cs.duke.edu/~cynthia/lab.html
+    year: 2019
+  - degree: B.Arch. in Architecture (Minor in Computer Science)
+    school: Tsinghua University
+    url: https://www.tsinghua.edu.cn/en/
+    year: 2017

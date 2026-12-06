@@ -1,0 +1,18 @@
+---
+layout: w29
+body_class: doc
+---
+<main class="doc-main">
+  <header class="dh">
+    <div class="dh-tx">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% elsif page.show_description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    </div>
+    {% if page.hero_image %}
+      <img class="dh-img" src="{{ page.hero_image | prepend: '/assets/img/' | relative_url }}" alt="{{ page.hero_alt }}" width="168" height="168">
+    {% endif %}
+  </header>
+  <article class="prose">
+    {{ content }}
+  </article>
+</main>
