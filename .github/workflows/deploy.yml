@@ -1,0 +1,37 @@
+name: Deploy site
+
+# Every push to main builds the site and publishes _site to the gh-pages branch.
+# Pull requests (e.g. a lab member editing _pages/joinus.md) are built as a check but not published.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          JEKYLL_ENV=production bundle exec jekyll build
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          single-commit: true # gh-pages keeps only the latest build, no history

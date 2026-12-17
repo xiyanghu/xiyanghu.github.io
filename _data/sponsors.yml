@@ -1,0 +1,33 @@
+# Sponsor logos for the scrolling strip on the home page (files in assets/img/sponsors/).
+# size: logo height class (sq = square-ish logos drawn taller, sm = wide logos drawn shorter,
+#       xs = wordmarks whose letters fill the whole image, drawn shortest).
+# img_dark: version for the dark-mode strip (dark ink turned light; colored parts kept).
+- name: National Science Foundation
+  img: nsf.png
+  url: https://www.nsf.gov/
+  size: sq
+- name: Amazon
+  img: amazon.png
+  img_dark: amazon-dark.png
+  url: https://www.amazon.science/research-awards
+- name: Thinking Machines
+  img: thinking-machines.png
+  img_dark: thinking-machines-dark.png
+  url: https://thinkingmachines.ai/
+- name: Survival and Flourishing Fund
+  img: sff.png
+  img_dark: sff-dark.png
+  url: https://survivalandflourishing.fund/
+  size: sq
+- name: Modal
+  img: modal.png
+  url: https://modal.com/
+  size: sm
+- name: MSI at the ARF
+  img: msi-arf.png
+  img_dark: msi-arf-dark.png
+  url: https://www.msi.org/
+- name: NSF ACCESS
+  img: access.png
+  url: https://access-ci.org/
+  size: xs

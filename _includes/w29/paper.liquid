@@ -1,0 +1,32 @@
+{%- comment -%}
+  One paper row. include.p: a paper from site.data.papers (see _plugins/papers_data.rb).
+  include.heading: the heading tag for the title (h3 on the publications page, h4 on the home page).
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign h = include.heading | default: 'h3' -%}
+{%- assign first_area = site.data.research_areas | where: 'slug', p.areas.first | first -%}
+<article class="pp{% if first_area %} a-{{ first_area.slug }}{% endif %}{% if p.award != '' %} award{% endif %}" data-areas="{{ p.areas | join: ' ' }}">
+  {%- if p.preview -%}
+    {%- assign pv = p.preview | prepend: 'publication_preview/' -%}
+    <div class="th">{% include w29/img.liquid src=pv alt='' attrs='loading="lazy" decoding="async"' %}</div>
+  {%- else -%}
+    <div class="th ph{% unless first_area %} none{% endunless %}" aria-hidden="true"></div>
+  {%- endif -%}
+  <div class="tx">
+    <{{ h }} class="pt">{% if p.url %}<a href="{{ p.url }}">{{ p.title_html }}</a>{% else %}{{ p.title_html }}{% endif %}</{{ h }}>
+    <div class="au"{% if p.authors_full.size > 0 %} title="{{ p.authors_full | escape }}"{% endif %}>{{ p.authors_html }}</div>
+    <div class="mt">
+      <span class="v"{% if p.venue != '' %} title="{{ p.venue | escape }}"{% endif %}>{{ p.abbr }}<i>{{ p.year }}</i></span>
+      {%- for s in p.areas %}
+        <span class="t a-{{ s }}">#{{ s }}</span>
+      {%- endfor -%}
+      {%- if p.pdf %}<a class="lk" href="{{ p.pdf | relative_url }}">PDF</a>{% endif -%}
+      {%- if p.code %}<a class="lk" href="{{ p.code }}">Code</a>{% endif -%}
+    </div>
+  </div>
+  {%- if p.award != '' %}
+    {%- comment -%} award: a large faint trophy and the award name in the card's right end {%- endcomment %}
+    <div class="awbg tro" aria-hidden="true"><svg><use href="#i-trophy"/></svg></div>
+    <div class="awbg lbl">{{ p.award }}</div>
+  {%- endif %}
+</article>

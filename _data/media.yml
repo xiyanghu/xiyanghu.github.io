@@ -1,0 +1,9 @@
+# Media coverage, newest first. The home page shows the first entry as a card next to the sponsors strip.
+# logo / logo_dark: files in assets/img/media/ (logo_dark is the version for dark mode).
+- outlet: Marketplace Tech
+  title: How easy is it to game AI search results?
+  date: 2026-10-20
+  url: https://www.marketplace.org/episode/2026/10/20/how-easy-is-it-to-game-ai-search-results
+  action: Listen
+  logo: marketplace-tech.svg
+  logo_dark: marketplace-tech-dark.svg

@@ -1,0 +1,57 @@
+{% comment %}
+  Analytics snippets (Statcounter is the one enabled in _config.yml).
+  Included by scripts.liquid (al-folio layouts) and _layouts/w29.liquid.
+{% endcomment %}
+{% if site.enable_google_analytics %}
+  <!-- Analytics -->
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', '{{ site.google_analytics }}');
+  </script>
+  <script defer src="{{ '/assets/js/google-analytics-setup.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
+{% if site.enable_cronitor_analytics %}
+  <!-- Cronitor RUM -->
+  <script async src="https://rum.cronitor.io/script.js"></script>
+  <script defer src="{{ '/assets/js/cronitor-analytics-setup.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+{% if site.enable_pirsch_analytics %}
+  <script
+    defer
+    src="https://api.pirsch.io/pa.js"
+    id="pianjs"
+    data-code="{{ site.pirsch_analytics }}"
+  ></script>
+{% endif %}
+{% if site.enable_openpanel_analytics %}
+  <script defer src="{{ '/assets/js/open-panel-analytics-setup.js' | relative_url | bust_file_cache }}"></script>
+  <script async defer src="https://openpanel.dev/op1.js"></script>
+{% endif %}
+{% if site.enable_statcounter_analytics %}
+  <!-- Statcounter -->
+  <script type="text/javascript">
+    var sc_project = {{ site.statcounter_project }};
+    var sc_invisible = 1;
+    var sc_security = '{{ site.statcounter_security }}';
+  </script>
+  <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+  <noscript>
+    <div class="statcounter">
+      <a title="web stats" href="https://statcounter.com/" target="_blank"
+        ><img
+          class="statcounter"
+          src="https://c.statcounter.com/{{ site.statcounter_project }}/0/{{ site.statcounter_security }}/1/"
+          alt="web stats"
+          referrerpolicy="no-referrer-when-downgrade"
+      ></a>
+    </div>
+  </noscript>
+{% endif %}
