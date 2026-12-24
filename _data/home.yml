@@ -1,0 +1,6 @@
+# Home page. The "All papers" row is the one open when the page loads; it shows these papers, in this order
+# (bib keys from _bibliography/papers.bib).
+all_papers:
+  - zhou2026simulationliessimtorealbenchmark            # AgentRobustBench
+  - yang2026catdpocategoryadaptivesafetyalignment       # Cat-DPO
+  - zhou2026adaopd                                      # AdaOPD

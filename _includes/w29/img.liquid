@@ -1,0 +1,14 @@
+{%- comment -%}
+  <picture> with the 480 px WebP that jekyll-imagemagick generates next to each image in assets/img/
+  (see imagemagick in _config.yml), falling back to the original file.
+  include.src: path under /assets/img/; include.alt, include.attrs: extra attributes for <img>.
+{%- endcomment -%}
+{%- assign src = include.src | prepend: '/assets/img/' -%}
+{%- assign ext = include.src | split: '.' | last | downcase | prepend: '.' -%}
+<picture>
+  {%- if site.imagemagick.enabled and site.imagemagick.input_formats contains ext -%}
+    {%- assign stem = src | split: '.' | first -%}
+    <source srcset="{{ stem | append: '-480.webp' | relative_url }}" type="image/webp">
+  {%- endif -%}
+  <img src="{{ src | relative_url }}" alt="{{ include.alt }}" {{ include.attrs }}>
+</picture>
